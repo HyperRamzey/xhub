@@ -179,6 +179,7 @@ body.modal-scroll-lock { overflow: hidden; }
   width: 100%; height: 100%;
   z-index: -1;
   pointer-events: none;
+  mix-blend-mode: screen;
   opacity: .85;
 }
 
@@ -767,6 +768,7 @@ main {
   scroll-margin-top: 72px;
   transition:
     border-color var(--dur-2) var(--ease-out),
+    background-color var(--dur-2) var(--ease-out),
     transform var(--dur-2) var(--ease-out);
 }
 
@@ -785,8 +787,14 @@ main {
   transition: background-color var(--dur-2) var(--ease-out);
 }
 @media (hover: hover) and (pointer: fine) {
-  .script-card { cursor: pointer; }
-  .script-card:hover { border-color: var(--signal-line); }
+  .script-card {
+    cursor: pointer;
+    background: rgb(19 26 35 / .8);
+  }
+  .script-card:hover {
+    background: rgb(26 35 48 / .86);
+    border-color: var(--signal-line);
+  }
   .script-card:hover::before { background: var(--signal); }
 
   /* Cursor-tracking 1px directional phosphor border catchlight (zero blur/lift) */
@@ -1096,8 +1104,11 @@ main {
   .placard::after { display: none; }
 }
 @media (hover: hover) and (pointer: fine) {
+  .placard {
+    background: rgb(19 26 35 / .82);
+  }
   .placard:hover {
-    background: var(--surface-raised);
+    background: rgb(26 35 48 / .88);
     border-color: var(--signal);
   }
 }
@@ -1914,9 +1925,19 @@ body.overlay-open .dancing-text .dance-word,
     --line: rgb(255 255 255 / .35);
     --line-strong: var(--paper);
   }
+  #smoke-canvas { display: none !important; }
+  .script-card,
+  .placard { background: var(--surface); }
+  .script-card:hover,
+  .placard:hover { background: var(--surface-raised); }
   .script-card { border-color: rgb(255 255 255 / .35); }
 }
 @media (forced-colors: active) {
+  #smoke-canvas { display: none !important; }
+  .script-card,
+  .placard { background: var(--surface); }
+  .script-card:hover,
+  .placard:hover { background: var(--surface-raised); }
   .script-card,
   .btn,
   .modal-content,
@@ -1972,6 +1993,11 @@ body.overlay-open .dancing-text .dance-word,
   .script-card.card-entering,
   .dancing-text .dance-word { animation: none; }
   .script-card::after { display: none; }
+  #smoke-canvas { display: none !important; }
+  .script-card,
+  .placard { background: var(--surface); }
+  .script-card:hover,
+  .placard:hover { background: var(--surface-raised); }
   #logo-bottle.brand-surge .brand-cartridge,
   .btn:active,
   .copy-btn:active,
